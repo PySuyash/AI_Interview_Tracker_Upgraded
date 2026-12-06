@@ -1,8 +1,8 @@
 import express from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.js';
-import { getDb, persist, newId, getDailyChallenges, getOrCreateStreak, addNotification } from '../db/store.js';
-import { COMPANY_PROFILES } from '../db/seedData.js';
+import { getDb, persist, newId, getDailyChallenges, getOrCreateStreak, addNotification } from '../database/store.js';
+import { COMPANY_PROFILES } from '../database/seedData.js';
 import { calculateInterviewReadiness, analyzeReflection } from '../services/gemini/readinessCalculator.js';
 import { generateStudyPlan } from '../services/gemini/studyPlanGenerator.js';
 import { coachStarAnswer } from '../services/gemini/starAnswerCoach.js';

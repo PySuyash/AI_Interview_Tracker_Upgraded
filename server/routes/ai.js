@@ -1,7 +1,7 @@
 import express from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.js';
-import { getDb } from '../db/store.js';
+import { getDb } from '../database/store.js';
 import { generateInterviewQuestions } from '../services/gemini/questionGenerator.js';
 import { evaluateAnswer, evaluateCodingSubmission } from '../services/gemini/answerEvaluator.js';
 import { generateFollowUp } from '../services/gemini/followUpGenerator.js';

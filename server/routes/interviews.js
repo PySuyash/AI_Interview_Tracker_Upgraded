@@ -1,7 +1,7 @@
 import express from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.js';
-import { getDb, persist, newId, addNotification } from '../db/store.js';
+import { getDb, persist, newId, addNotification } from '../database/store.js';
 import {
   generateInterviewQuestions,
   generateNextAdaptiveQuestion,

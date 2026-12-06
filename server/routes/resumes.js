@@ -2,7 +2,7 @@ import express from 'express';
 import multer from 'multer';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.js';
-import { getDb, persist, newId, addNotification } from '../db/store.js';
+import { getDb, persist, newId, addNotification } from '../database/store.js';
 import { extractPdfResumeText } from '../utils/pdfExtractor.js';
 import { analyzeResume } from '../services/gemini/resumeAnalyzer.js';
 import {

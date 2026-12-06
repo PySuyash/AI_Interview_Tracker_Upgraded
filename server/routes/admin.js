@@ -1,7 +1,7 @@
 import express from 'express';
 import { z } from 'zod';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
-import { getDb, persist, newId } from '../db/store.js';
+import { getDb, persist, newId } from '../database/store.js';
 import { sanitizePublicUser } from '../utils/security.js';
 import { clampScore } from '../utils/scoring.js';
 

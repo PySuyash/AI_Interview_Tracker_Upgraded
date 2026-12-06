@@ -1,11 +1,12 @@
 import express from 'express';
 import { z } from 'zod';
-import { getDb, persist, newId, addNotification, deleteUserAccountData } from '../db/store.js';
-import { DEMO_USER_ID, DEMO_ADMIN_ID } from '../db/seedData.js';
+import { getDb, persist, newId, addNotification, deleteUserAccountData } from '../database/store.js';
+import { DEMO_USER_ID, DEMO_ADMIN_ID } from '../database/seedData.js';
 import { hashPassword, verifyPassword, verifyConstantTimeSecret, signSessionToken, sanitizePublicUser } from '../utils/security.js';
 import { requireAuth } from '../middleware/auth.js';
 import { getIntegrationStatus, isPlaceholderValue } from '../config/runtimeMode.js';
 import { generateStudyPlan } from '../services/gemini/studyPlanGenerator.js';
+import { resendVerificationCode, verifyEmailOtp } from '../controllers/authVerificationController.js';
 
 const router = express.Router();
 
@@ -116,6 +117,9 @@ router.post('/login', (req, res, next) => {
     return next(err);
   }
 });
+
+router.post('/resend-verification', resendVerificationCode);
+router.post('/verify-email-otp', verifyEmailOtp);
 
 /**
  * Direct Administrator Sign-In using server-side ADMIN_BOOTSTRAP_PASSCODE

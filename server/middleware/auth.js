@@ -1,7 +1,7 @@
 import { verifySessionToken } from '../utils/security.js';
 import { verifySupabaseToken, isSupabaseConfigured } from '../config/supabase.js';
 import { shouldUseDemoAi } from '../config/runtimeMode.js';
-import { getDb, persist } from '../db/store.js';
+import { getDb, persist } from '../database/store.js';
 
 /**
  * Authenticates requests via Authorization: Bearer <token>.
@@ -36,6 +36,12 @@ export async function requireAuth(req, res, next) {
     if (isSupabaseConfigured()) {
       const supaUser = await verifySupabaseToken(token);
       if (supaUser) {
+        if (!supaUser.email_confirmed_at) {
+          return res.status(403).json({
+            code: 'EMAIL_NOT_VERIFIED',
+            error: 'Please verify your email address before accessing your workspace.',
+          });
+        }
         let profile = db.users.find((u) => u.id === supaUser.id);
         if (!profile) {
           profile = {
@@ -52,9 +58,13 @@ export async function requireAuth(req, res, next) {
             daily_prep_minutes: 45,
             onboarding_completed: false,
             is_demo: false,
+            email_verified: true,
             created_at: new Date().toISOString(),
           };
           db.users.push(profile);
+          persist();
+        } else if (!profile.email_verified) {
+          profile.email_verified = true;
           persist();
         }
         req.user = profile;
