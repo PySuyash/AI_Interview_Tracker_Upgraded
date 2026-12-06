@@ -25,10 +25,17 @@ function cleanEnvValue(value) {
   return trimmed;
 }
 
+const parsedOtpLength = Number(import.meta.env.VITE_SUPABASE_OTP_LENGTH);
+const otpLength =
+  Number.isInteger(parsedOtpLength) && parsedOtpLength >= 6 && parsedOtpLength <= 8
+    ? parsedOtpLength
+    : 6;
+
 export const FRONTEND_ENV = {
   apiBaseUrl: cleanEnvValue(import.meta.env.VITE_API_BASE_URL),
   supabaseUrl: cleanEnvValue(import.meta.env.VITE_SUPABASE_URL),
   supabasePublishableKey: cleanEnvValue(
     import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY
   ),
+  otpLength,
 };

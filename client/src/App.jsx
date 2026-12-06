@@ -7,6 +7,7 @@ import { ToastProvider } from './context/ToastContext.jsx';
 import DashboardLayout from './components/layout/DashboardLayout.jsx';
 import LandingPage from './pages/Landing/LandingPage.jsx';
 import { LoginPage, RegisterPage, ForgotPasswordPage, OnboardingPage } from './pages/Auth/AuthPages.jsx';
+import VerifyEmailPage from './pages/Auth/VerifyEmailPage.jsx';
 import DashboardPage from './pages/Dashboard/DashboardPage.jsx';
 import ResumeAnalyzerPage from './pages/Resume/ResumeAnalyzerPage.jsx';
 import MockInterviewPage from './pages/Interview/MockInterviewPage.jsx';
@@ -37,6 +38,9 @@ function ProtectedRoute({ children, requireAdmin = false }) {
   }
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
+  }
+  if (!user?.is_demo && user?.email_verified === false) {
+    return <Navigate to="/verify-email" state={{ email: user.email }} replace />;
   }
   if (requireAdmin && user?.role !== 'admin') {
     return <Navigate to="/dashboard" replace />;
@@ -73,6 +77,7 @@ export default function App() {
                 <Route path="/" element={<LandingOrExplicitDemo />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+                <Route path="/verify-email" element={<VerifyEmailPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
                 <Route
                   path="/onboarding"

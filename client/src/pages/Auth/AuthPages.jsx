@@ -37,11 +37,13 @@ export function LoginPage() {
   const [adminEmail, setAdminEmail] = useState('');
   const [adminPasscode, setAdminPasscode] = useState('');
   const [error, setError] = useState('');
+  const [unverifiedEmail, setUnverifiedEmail] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setUnverifiedEmail('');
     if (!email.trim() || !password) {
       setError('Please enter both your email address and password.');
       return;
@@ -53,6 +55,9 @@ export function LoginPage() {
       navigate(res.user.role === 'admin' ? '/admin' : res.user.onboarding_completed ? '/dashboard' : '/onboarding');
     } catch (err) {
       setError(err.message || 'Sign in failed.');
+      if (err.code === 'EMAIL_NOT_VERIFIED') {
+        setUnverifiedEmail(email.trim().toLowerCase());
+      }
     } finally {
       setLoading(false);
     }
@@ -148,8 +153,17 @@ export function LoginPage() {
       {loginTab === 'candidate' ? (
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           {error && (
-            <div role="alert" className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800">
-              {error}
+            <div role="alert" className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-800 space-y-2">
+              <p>{error}</p>
+              {unverifiedEmail && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/verify-email', { state: { email: unverifiedEmail } })}
+                  className="inline-flex items-center font-semibold text-indigo-700 hover:underline"
+                >
+                  Verify Email &amp; Resend Code →
+                </button>
+              )}
             </div>
           )}
           <div>
@@ -273,17 +287,19 @@ export function RegisterPage() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    const trimmedEmail = email.trim().toLowerCase();
     if (fullName.trim().length < 2) {
       setError('Please enter your full name (at least 2 characters).');
       return;
     }
-    if (!email.includes('@')) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       setError('Please enter a valid email address.');
       return;
     }
@@ -291,10 +307,19 @@ export function RegisterPage() {
       setError('Password must be at least 8 characters long.');
       return;
     }
+    if (password !== confirmPassword) {
+      setError('Passwords do not match. Please confirm your password.');
+      return;
+    }
 
     setLoading(true);
     try {
-      await register({ full_name: fullName.trim(), email: email.trim(), password });
+      const res = await register({ full_name: fullName.trim(), email: trimmedEmail, password });
+      if (res?.requiresEmailVerification) {
+        toast.success('Verification code sent! Please check your email inbox.');
+        navigate('/verify-email', { state: { email: trimmedEmail } });
+        return;
+      }
       toast.success('Account created! Complete your profile setup.');
       navigate('/onboarding');
     } catch (err) {
@@ -337,6 +362,7 @@ export function RegisterPage() {
             id="reg-email"
             type="email"
             required
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
@@ -351,9 +377,25 @@ export function RegisterPage() {
             id="reg-password"
             type="password"
             required
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Create a strong password"
+            className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+        <div>
+          <label htmlFor="reg-confirm-password" className="block text-xs font-semibold text-slate-700 mb-1.5">
+            Confirm password
+          </label>
+          <input
+            id="reg-confirm-password"
+            type="password"
+            required
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="Re-enter your password"
             className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>

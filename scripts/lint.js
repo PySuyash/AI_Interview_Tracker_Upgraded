@@ -1,8 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { transform } from 'esbuild';
+import { createRequire } from 'node:module';
 
 const ROOT = process.cwd();
+const require = createRequire(import.meta.url);
+
+// Resolve esbuild from client/node_modules or root node_modules
+let esbuild;
+try {
+  esbuild = require(path.join(ROOT, 'client', 'node_modules', 'esbuild'));
+} catch {
+  esbuild = require('esbuild');
+}
+
 const IGNORED_DIRS = new Set(['node_modules', 'dist', '.git', '.aistudio', '.playwright-cli', 'public', 'data']);
 
 function collectFiles(dir, files = []) {
@@ -43,7 +53,7 @@ async function main() {
     const loader = file.endsWith('.jsx') ? 'jsx' : 'js';
 
     try {
-      await transform(code, {
+      await esbuild.transform(code, {
         loader,
         jsx: 'automatic',
         sourcefile: rel,

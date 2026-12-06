@@ -1,356 +1,263 @@
 # AI Interview Tracker
 
-**Practice interviews, understand your performance, and prepare for your next career opportunity — all in one place.**
+## 1. What AI Interview Tracker Does
+**AI Interview Tracker** is a full-stack AI-powered interview preparation platform built for students, freshers, and software engineers preparing for Technical, Coding, HR, Behavioral, Resume-Based, and Company-Specific interviews.
 
-AI Interview Tracker is an interview-preparation workspace for students, fresh graduates, and professionals who want to feel more confident before real job interviews. It brings mock interviews, AI-powered feedback, resume guidance, learning plans, and job-application tracking together in one application.
-
-You do not need to be an interview expert to use it. Choose the kind of role you are preparing for, practise questions, review the feedback, and use the suggestions to decide what to improve next.
-
----
-
-## At a glance
-
-| | |
-|---|---|
-| **Project name** | AI Interview Tracker |
-| **Purpose** | Interview preparation and career-readiness practice |
-| **Who it is for** | Students, freshers, job seekers, and working professionals |
-| **Main experience** | Practise → Get feedback → Improve → Track progress |
-| **AI service** | Google Gemini |
-| **Personal workspace** | Supabase-powered accounts, data, and file storage |
-
-## Why this project exists
-
-Preparing for an interview can feel confusing. You may not know which questions to practise, whether your answers are clear enough, what is missing from your resume, or how to organise your preparation.
-
-AI Interview Tracker is designed to make that process more organised. It gives you a place to practise different interview styles, receive structured feedback, identify topics that need more attention, and keep your preparation activities in one workspace.
-
-## How it works
-
-1. **Set your goal.** Create an account and tell the application about your target job role, experience level, skills, and preparation preferences.
-2. **Prepare your profile.** Add your resume and, when relevant, a job description for the role you are targeting.
-3. **Practise.** Choose an interview type and take a mock interview with questions suited to your preparation goals.
-4. **Review your feedback.** Read the evaluation, see what you did well, and understand which concepts or parts of an answer could be stronger.
-5. **Work on your next steps.** Use your study plan, AI Coach tools, daily challenges, and skill insights to guide your practice.
-6. **Track your journey.** Keep an eye on your interview sessions, learning activity, and job applications from your workspace.
+Core features include:
+- **Interactive Adaptive Gemini Interviewer**: Generates role-, skill-, resume-, and job-description-tailored interview questions dynamically and adjusts difficulty turn-by-turn.
+- **6-Criterion AI Answer Evaluation**: Evaluates answers across Technical Accuracy, Conceptual Understanding, Completeness, Relevance, Communication Clarity, and Problem Solving with structured JSON validation and transparent AI score disclaimers.
+- **Browser-Sandboxed Coding Interviews**: Runs JavaScript test cases safely in a client-side Web Worker with hard timeouts and submits code + results to Gemini for complexity and quality review.
+- **Interactive Visual Skill Map & Weakness Detection**: Tracks attempts over time across core engineering competencies (`JavaScript`, `React`, `HTML`, `CSS`, `TypeScript`, `Data Structures`, `Problem Solving`, `Communication`) plus custom topics.
+- **Resume Analyzer & Job Description Matcher**: Extracts PDF text, stores resumes in Supabase Storage when configured, compares resumes against Job Descriptions, and creates resume-grounded interview questions.
+- **Email OTP Verification with Resend Cooldown**: Supports Supabase email OTP registration verification with a 6-digit OTP input flow, real Supabase resend requests, a 30-second countdown timer, and backend rate limiting.
+- **Complete Preparation Workspace**: Personalized AI Coach Recommendations, Study Planner, STAR Answer Builder, Company Prep Tracks, Daily Challenges & Streaks, Job Application Tracker, Post-Interview Reflections, PDF Reports, Dark/Light Mode, and strict separation between Public Visitor, Explicit Demo Mode, and Authenticated Live Mode.
 
 ---
 
-## What you can do with AI Interview Tracker
+## 2. Folder Structure
 
-### 1. Mock interview practice
-
-Practise for different kinds of interviews in a guided interview experience.
-
-- **Technical interviews** for programming concepts, tools, frameworks, and role-related knowledge.
-- **Coding interviews** with programming problems and test-case practice.
-- **HR interviews** for common recruiter and career-related questions.
-- **Behavioural interviews** for questions about teamwork, decisions, challenges, and workplace situations.
-- **Resume-based interviews** that use your resume as preparation context.
-- **Company-specific practice** to focus your preparation around a selected employer.
-
-You can choose your target role, experience level, difficulty, interview style, and session preferences. The interview experience can ask follow-up questions and adjust the level of challenge as the session progresses.
-
-### 2. AI feedback on your answers
-
-After you answer a question, the AI can review your response using six areas:
-
-| Evaluation area | What it looks at |
-|---|---|
-| **Technical accuracy** | Whether the information in your answer is correct |
-| **Conceptual understanding** | Whether you understand the idea behind the topic |
-| **Completeness** | Whether you have covered the important parts |
-| **Relevance** | Whether your answer addresses the question |
-| **Communication clarity** | Whether your explanation is easy to follow |
-| **Problem solving** | How you approach and explain a solution |
-
-The feedback can highlight correct concepts, missing points, incorrect statements, strengths, areas to improve, and a suggested stronger answer. An AI score is a practice aid to help you reflect; it is not an official hiring decision or a guarantee of interview success.
-
-### 3. Interview reports and progress insights
-
-Review a completed practice session and understand how it went.
-
-- Overall interview score and performance breakdown.
-- Strong areas and topics that need more practice.
-- Feedback connected to individual questions.
-- Suggested topics and recommendations for your next practice sessions.
-- Downloadable interview reports in PDF format.
-
-As you complete more practice, your workspace can show progress across your preparation history.
-
-### 4. Resume analysis
-
-Upload a PDF resume to receive an AI-assisted review.
-
-The resume workspace is designed to help you explore:
-
-- A summary of the information in your resume.
-- Skills, technologies, education, projects, and experience identified in the document.
-- Strengths and possible areas to improve.
-- Topics that may be useful to revise.
-- Interview questions based on your resume.
-- A comparison with a job description when you provide one.
-
-The goal is to help you understand how your experience is presented and prepare to discuss it clearly.
-
-### 5. Interactive skill map and improvement areas
-
-Use skill insights to understand which topics are going well and which ones deserve more attention.
-
-The application organises practice results by topic, tracks attempts and scores, and can identify recurring mistakes. Skills that have not yet been assessed are kept separate from skills with actual practice results.
-
-### 6. AI Coach
-
-The AI Coach area brings several preparation tools together:
-
-- **Skill and weakness insights:** review recurring gaps and topics to revisit.
-- **STAR Answer Builder:** organise behavioural answers using Situation, Task, Action, and Result.
-- **Company preparation:** organise practice around a target company.
-- **Daily challenges:** work through short preparation activities.
-- **Post-interview reflections:** record what you learned after an interview and what you want to do differently next time.
-- **Personalised recommendations:** get suggestions based on the preparation information available in your workspace.
-
-### 7. Study Planner
-
-Create a more organised preparation routine.
-
-- Set a target role and interview date.
-- Choose how much time you want to spend preparing each day.
-- Review suggested focus topics and study tasks.
-- Mark tasks as completed.
-- Use your plan to keep preparation moving forward.
-
-### 8. Job application tracker
-
-Keep your job search organised in one place.
-
-- Add companies and job roles you are applying to.
-- Record application details and dates.
-- Track the status of each opportunity.
-- Review your applications in a board-style or list-style view.
-- Keep upcoming interview dates visible alongside your preparation.
-
-### 9. Personal dashboard and analytics
-
-The dashboard brings together useful information about your preparation, such as:
-
-- Mock interviews completed and in progress.
-- Average interview performance.
-- Questions practised.
-- Preparation streaks and activity.
-- Readiness insights.
-- Stronger and weaker skill areas.
-- Upcoming study tasks and interview-related dates.
-
-The dashboard is intended to help you see your preparation journey at a glance.
-
-### 10. Personal settings and experience
-
-The application includes account and workspace settings, a dark/light appearance option, and a responsive interface designed for different screen sizes.
-
----
-
-## Demo mode
-
-You can explore the application using **Demo Mode** before setting up your own account.
-
-Demo Mode provides a sample workspace so you can see how the dashboard, interview practice, reports, study tools, and other areas are organised. Sample information is clearly identified as demo content and is separate from a personal account.
-
-Choose **Try Demo** on the application’s welcome page to enter the sample experience. Choose **Exit Demo** when you want to return to the public welcome page.
-
-## Who can use it?
-
-- **Students:** practise foundational concepts and prepare for internships or campus placements.
-- **Fresh graduates:** build confidence with technical, coding, HR, and behavioural questions.
-- **Job seekers:** prepare for specific roles and organise applications.
-- **Working professionals:** refresh technical knowledge and practise for a career move.
-
----
-
-## A simple guide to the main sections
-
-| Section | What you will find |
-|---|---|
-| **Dashboard** | A summary of your preparation activity and progress |
-| **Mock Interview** | Guided interview practice and answer evaluation |
-| **Resume Analyzer** | Resume review and job-description matching |
-| **Skills** | Topic-wise strengths, practice history, and improvement areas |
-| **AI Coach** | Recommendations, STAR practice, company preparation, and reflections |
-| **Study Planner** | Daily preparation tasks and learning goals |
-| **Applications** | Your job-search and application pipeline |
-| **Daily Challenge** | Short activities to keep practising |
-| **Analytics** | A broader view of your preparation history |
-| **Settings** | Personal and application preferences |
-| **Admin** | Administrative tools for authorised administrators |
-
----
-
-## Future scope
-
-The project can grow into a broader career-preparation platform. Potential future additions include:
-
-1. **More interview languages** — support practice and feedback in additional languages.
-2. **More programming languages** — expand coding practice to languages beyond JavaScript.
-3. **Expanded coding assessments** — add more problem categories, difficulty levels, and detailed performance insights.
-4. **Speech and communication insights** — provide richer feedback on speaking pace, pauses, filler words, and answer delivery.
-5. **Video interview practice** — introduce optional camera-based mock interview sessions and presentation feedback.
-6. **More company-specific preparation** — build structured preparation paths for a wider range of companies and job roles.
-7. **Learning resource recommendations** — connect improvement topics to useful articles, videos, documentation, and courses.
-8. **Calendar and reminder integrations** — help users plan practice sessions and remember application or interview dates.
-9. **Mentor and peer practice** — enable users to practise with mentors, classmates, or other candidates.
-10. **Career insights and reports** — provide richer long-term progress summaries and preparation plans.
-11. **Mobile experience** — offer a dedicated mobile application or an enhanced installable experience.
-12. **More personalisation** — make preparation plans increasingly relevant to each user's goals, experience, and practice history.
-
----
-
-# Getting started
-
-The project is designed to run as one application during local development: the web interface and its application services are started together.
-
-## What you need
-
-If someone is setting up the project on their own computer, they will need:
-
-- A computer with an internet connection.
-- **Node.js 20 or newer** and npm.
-- A Supabase project for personal accounts and saved workspace information.
-- A Google Gemini API key for AI-powered features.
-
-Demo Mode can be used to explore the sample experience without first connecting personal service credentials.
-
-## Run the project on your computer
-
-These steps are for someone setting up the project for the first time.
-
-1. Download and extract the project folder.
-2. Open a terminal in the extracted project folder.
-3. Install the project packages:
-
-   ```bash
-   npm install
-   ```
-
-4. Make a copy of the `.env.example` file and name the copy `.env`.
-5. Add your service details to `.env` as described below.
-6. Start the application:
-
-   ```bash
-   npm run dev
-   ```
-
-7. Open the local address shown in the terminal. With the default configuration, this is:
-
-   **http://localhost:3000**
-
-## Connect the services
-
-The `.env.example` file lists the settings the application can use. Add your own values to `.env`; do not publish that file or share its secret values.
-
-| Setting | Where to get it | Why it is used |
-|---|---|---|
-| `SUPABASE_URL` | Your Supabase project dashboard | Connects the application to your project |
-| `SUPABASE_PUBLISHABLE_KEY` | Your Supabase project API keys | Allows the application to identify the Supabase project |
-| `SUPABASE_SECRET_KEY` | Your Supabase project API keys | Allows authorised server-side operations |
-| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) | Connects the AI features to Gemini |
-| `GEMINI_MODEL` | The model ID selected for your Gemini setup | Specifies which Gemini model the server should use |
-| `ADMIN_BOOTSTRAP_PASSCODE` | Create a strong private passcode for your setup | Used by the administrator setup/login flow |
-| `PORT` | Choose an available local port; the default is `3000` | Sets the local application server port |
-| `NODE_ENV` | Use `development` while working locally | Identifies the running environment |
-| `CLIENT_URL` | The address where the web interface runs | Helps the server recognise the web interface |
-| `VITE_SUPABASE_URL` | Same Supabase project URL | Connects the browser-side account client |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Same Supabase Publishable Key | Allows browser-side Supabase authentication |
-| `VITE_API_BASE_URL` | The backend address, if hosted separately | Tells the web interface where to send requests |
-
-**Keep private keys private:** `SUPABASE_SECRET_KEY`, `GEMINI_API_KEY`, and `ADMIN_BOOTSTRAP_PASSCODE` must stay on the server. Never place them in a variable beginning with `VITE_`, publish them in a repository, or include them in screenshots.
-
-For the default combined local setup, the frontend and backend are served from the same address, so `VITE_API_BASE_URL` can be left blank. The default application port is `3000`, and `CLIENT_URL` should match the address used by the browser.
-
-### Set up the Supabase database
-
-1. Create or open a project at [Supabase](https://supabase.com/dashboard).
-2. Open the **SQL Editor** in your Supabase project.
-3. Open `database/migrations/001_initial_schema.sql` from this project.
-4. Copy the SQL from that file into a new Supabase query and run it.
-5. In Supabase Authentication settings, enable email sign-in and configure the local application URL for sign-in redirects.
-
-This prepares the database tables and access rules used by the application.
-
-### Get a Gemini API key
-
-1. Open [Google AI Studio – API Keys](https://aistudio.google.com/apikey).
-2. Sign in with your Google account.
-3. Create an API key.
-4. Add it to `GEMINI_API_KEY` in the server environment file.
-5. Set `GEMINI_MODEL` to the model ID selected for your project.
-
-The Gemini key belongs on the server, not in the browser.
-
----
-
-## Useful commands
-
-Run these commands from the project folder:
-
-| Command | What it does |
-|---|---|
-| `npm install` | Installs the packages needed by the project |
-| `npm run dev` | Starts the application for local development |
-| `npm run build` | Creates an optimised version for deployment |
-| `npm start` | Starts the application in production mode after it has been built |
-| `npm test` | Runs the project's automated checks |
-| `npm run lint` | Checks JavaScript and project imports |
-
----
-
-## Project structure
-
-The folders are organised by the part of the application they support:
+The project is cleanly separated into an independent React/Vite **`client/`** frontend and an independent Node.js/Express **`server/`** backend:
 
 ```text
 AI-Interview-Tracker/
-├── database/
-│   ├── migrations/       Database setup instructions
-│   └── seed/             Starter interview questions
-├── public/               Public images and static files
-├── scripts/              Project checking tools
+├── client/
+│   ├── public/                          # Static public assets
+│   ├── src/
+│   │   ├── assets/                      # Images and bundled static assets
+│   │   ├── components/                  # Layout shell (Demo banner, theme toggle) & UI Kit
+│   │   ├── config/                      # Frontend VITE_* env reader & Supabase browser client
+│   │   ├── context/                     # AuthContext (Supabase OTP + 3-state), ThemeContext, ToastContext
+│   │   ├── hooks/
+│   │   │   └── useOtpCooldown.js        # 30-second persisted resend cooldown timer hook
+│   │   ├── pages/
+│   │   │   ├── Auth/
+│   │   │   │   ├── AuthPages.jsx        # Login (Candidate + Admin), Sign Up (Confirm Password), Onboarding
+│   │   │   │   └── VerifyEmailPage.jsx  # Dedicated Email OTP verification & Resend Code screen
+│   │   │   ├── Dashboard/
+│   │   │   ├── Interview/
+│   │   │   ├── Resume/
+│   │   │   ├── AICoach/
+│   │   │   ├── Analytics/
+│   │   │   ├── StudyPlanner/
+│   │   │   ├── JobTracker/
+│   │   │   ├── Settings/
+│   │   │   └── Admin/
+│   │   ├── services/                    # HTTP API client using VITE_API_BASE_URL
+│   │   ├── utils/                       # codingSandbox.js (Web Worker), pdfReport.js
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .env.example                     # Frontend environment variable template
+│   ├── index.html
+│   ├── package.json                     # Independent frontend dependencies & scripts
+│   ├── package-lock.json
+│   └── vite.config.js
+│
 ├── server/
-│   ├── config/           Application and service configuration
-│   ├── db/               Data access and sample data
-│   ├── middleware/       Request checks and access control
-│   ├── routes/           Application service endpoints
-│   ├── services/gemini/  AI-powered features
-│   └── utils/            Shared server helpers
-├── src/
-│   ├── components/       Reusable interface elements
-│   ├── context/          Shared account, theme, and notification state
-│   ├── pages/            The screens users interact with
-│   ├── services/         Communication with application services
-│   └── utils/            Browser-side helper functions
-├── .env.example          Example settings (copy to .env)
-├── package.json          Project commands and package information
-├── server.js             Application starting point
-└── README.md             Project guide
+│   ├── config/
+│   │   ├── runtimeMode.js               # Live vs Demo mode & integration status resolver
+│   │   └── supabase.js                  # Modular server-side Supabase client & Storage helpers
+│   ├── controllers/
+│   │   └── authVerificationController.js # Server-side OTP resend rate limiting & Supabase verification
+│   ├── database/
+│   │   ├── seedData.js                  # Isolated Demo Mode sample dataset
+│   │   └── store.js                     # Local JSON persistence fallback for dev/demo
+│   ├── middleware/
+│   │   ├── auth.js                      # JWT / Supabase token & email verification guard
+│   │   └── errorHandler.js
+│   ├── routes/                          # auth, interviews, resumes, ai, workspace, admin
+│   ├── services/gemini/                 # Official @google/genai SDK services
+│   ├── utils/                           # scoring, security, otpVerification + node:test suites
+│   ├── .env.example                     # Backend environment variable template
+│   ├── package.json                     # Independent backend dependencies & scripts
+│   ├── package-lock.json
+│   └── server.js                        # Standalone Express server entry point (default port 5000)
+│
+├── database/
+│   ├── migrations/
+│   │   └── 001_initial_schema.sql       # PostgreSQL tables, indexes, RLS & Storage bucket policies
+│   └── seed/
+│       └── 001_seed_question_bank.sql
+│
+├── scripts/
+│   ├── dev.js                           # Starts both server/ and client/ together from root
+│   └── lint.js                          # Pure JS/JSX syntax and import validator
+│
+├── .gitignore
+├── package.json                         # Optional root convenience scripts
+└── README.md
 ```
-
-## Built with
-
-The project uses these technologies behind the scenes:
-
-- **React** — builds the interactive web interface.
-- **JavaScript** — powers the application logic.
-- **Vite** — runs the development experience and prepares the web application for release.
-- **Tailwind CSS** — supports the visual design and responsive layout.
-- **Node.js and Express** — power the application services.
-- **Supabase** — provides account authentication, database services, and file storage.
-- **Google Gemini** — powers AI-assisted question generation, answer feedback, resume analysis, and preparation recommendations.
-- **Recharts** — displays preparation progress and analytics.
-- **jsPDF** — creates downloadable interview reports.
 
 ---
 
-## Project vision
+## 3. Prerequisites
+- **Node.js 20+** (Node.js 22 LTS recommended)
+- **npm 10+** (included with Node.js)
 
-AI Interview Tracker aims to make interview preparation more structured, understandable, and consistent. Instead of preparing with scattered notes and disconnected tools, candidates can practise, learn from feedback, organise their next steps, and follow their progress in one place.
+Verify your installation:
+```bash
+node -v
+npm -v
+```
 
-**Prepare with purpose. Practise with confidence. Improve one interview at a time.**
+---
+
+## 4. Installing Dependencies
+
+### Option A — Install frontend and backend independently
+Frontend:
+```bash
+cd client
+npm install
+```
+
+Backend:
+```bash
+cd server
+npm install
+```
+
+### Option B — Install everything from the project root
+```bash
+npm install
+npm run install:all
+```
+
+---
+
+## 5. Configuring Environment Variables
+
+Never commit real `.env` files to version control. Copy the provided `.env.example` templates instead:
+
+### Frontend (`client/.env`)
+```bash
+cp client/.env.example client/.env
+```
+```env
+VITE_API_BASE_URL=http://localhost:5000
+VITE_SUPABASE_URL=
+VITE_SUPABASE_PUBLISHABLE_KEY=
+```
+- `VITE_API_BASE_URL`: URL of your Express backend (`http://localhost:5000` in local two-terminal development).
+- `VITE_SUPABASE_URL`: Your Supabase project URL.
+- `VITE_SUPABASE_PUBLISHABLE_KEY`: Your Supabase public **Publishable (anon)** key.
+- Optional: `VITE_SUPABASE_OTP_LENGTH=6` (defaults to `6`; set to `8` if you changed Supabase's OTP length to 8 digits).
+
+> **Security**: Never place `GEMINI_API_KEY`, `SUPABASE_SECRET_KEY`, or `ADMIN_BOOTSTRAP_PASSCODE` in `client/.env`.
+
+### Backend (`server/.env`)
+```bash
+cp server/.env.example server/.env
+```
+```env
+PORT=5000
+NODE_ENV=development
+CLIENT_URL=http://localhost:5173
+
+SUPABASE_URL=
+SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_SECRET_KEY=
+
+GEMINI_API_KEY=
+GEMINI_MODEL=
+
+ADMIN_BOOTSTRAP_PASSCODE=
+```
+
+---
+
+## 6. Connecting Supabase & Database Migrations
+
+1. Open **https://supabase.com/dashboard** and create or select your project.
+2. Go to **Project Settings → API** (or **API Keys**):
+   - Copy **Project URL** to `SUPABASE_URL` (`server/.env`) and `VITE_SUPABASE_URL` (`client/.env`).
+   - Copy **Publishable / anon key** to `SUPABASE_PUBLISHABLE_KEY` (`server/.env`) and `VITE_SUPABASE_PUBLISHABLE_KEY` (`client/.env`).
+   - Copy **Secret / service_role key** to `SUPABASE_SECRET_KEY` (`server/.env` **only**).
+3. Open **SQL Editor → New Query** in Supabase, paste the entire contents of `database/migrations/001_initial_schema.sql`, and click **Run**. This creates all tables, Row Level Security (`auth.uid() = user_id`) policies, and the private `resumes` Storage bucket policies.
+
+---
+
+## 7. Configuring Google Gemini AI
+
+1. Visit **https://aistudio.google.com/** and open **Get API key**.
+2. Create an API key and paste it into `GEMINI_API_KEY` inside `server/.env`.
+3. Optionally set `GEMINI_MODEL` (for example `gemini-2.5-flash` or another supported model alias). All Gemini requests execute exclusively on the Express backend.
+
+---
+
+## 8. How Email OTP Verification & Resend Code Work
+
+### Registration & Verification Flow
+1. On **Sign Up** (`/register`), the user enters Full Name, Email, Password, and Confirm Password and clicks **Create Account**.
+2. When Supabase is configured, the client calls `supabase.auth.signUp()` which creates the pending account and sends a 6-digit OTP email.
+3. The user is redirected to **Verify Your Email Address** (`/verify-email`), displaying their registered email and 6 individual OTP input boxes (supporting auto-advance, full-code paste, and backspace navigation).
+4. Unverified users cannot access `/dashboard` or protected workspace routes until OTP verification succeeds (`supabase.auth.verifyOtp({ email, token, type: 'signup' })`).
+5. Upon successful verification, the real Supabase session is preserved and the user is routed into onboarding / dashboard.
+
+### How Resend Verification Code Works
+1. If the email takes time to arrive or the code expires, clicking **Resend Code** triggers a real Supabase resend request (`supabase.auth.resend({ type: 'signup', email })`) via `POST /api/auth/resend-verification` (or directly via Supabase browser SDK).
+2. A **30-second countdown timer** (`Resend available in 00:30`) immediately disables the button, updates every second, prevents simultaneous duplicate requests, and survives page refreshes.
+3. The backend enforces per-email cooldown (30s) and burst limits (5 requests / 15 minutes) alongside Supabase's built-in email rate limits, returning clear errors for expired codes, invalid codes, rate limits, or network issues.
+
+### Required Supabase Email Configuration (Important!)
+To send a **6-digit OTP code** in your signup verification email:
+1. In **Supabase Dashboard → Authentication → Providers → Email**, make sure **Confirm email** is enabled.
+2. Go to **Authentication → Email Templates → Confirm signup**.
+3. Make sure your template body includes `{{ .Token }}` so users receive the 6-digit code directly in the email (for example: `Your AI Interview Tracker verification code is: {{ .Token }}`).
+4. Under **Authentication → URL Configuration**, add `http://localhost:5173` (and your production domain) to **Site URL** and **Redirect URLs**.
+5. **Faster Email Delivery (Recommended for Production)**: Supabase's built-in default mailer has strict hourly rate limits and occasional delivery delays. For reliable, instant OTP emails, configure a **Custom SMTP provider** (such as Resend, Postmark, SendGrid, or Brevo) under **Project Settings → Authentication → SMTP Settings**.
+
+---
+
+## 9. Starting Frontend and Backend
+
+### Run independently in two terminals
+**Frontend:**
+```bash
+cd client
+npm install
+npm run dev
+```
+Runs Vite at `http://localhost:5173`.
+
+**Backend:**
+```bash
+cd server
+npm install
+npm run dev
+```
+Runs Express API at `http://localhost:5000`.
+
+### Or run both together in one terminal from the root
+```bash
+npm run dev
+```
+Starts the Express backend on port `5000` and the Vite frontend on port `3000` (with `/api` automatically proxied to the backend).
+
+### Run backend unit tests & syntax/import lint
+```bash
+npm test
+npm run lint
+```
+
+---
+
+## 10. Building for Production
+
+Build the frontend bundle (`client/dist/`):
+```bash
+cd client
+npm run build
+npm run preview
+```
+Or build and run the unified production server from the project root:
+```bash
+npm run build
+npm start
+```
+
+---
+
+## 11. Demo Mode & Admin Login
+- **Demo Mode**: Starts **only** when clicking **Try Demo** (or visiting `/?demo=1`). Displays a permanent `"DEMO MODE — Sample data, not your personal information."` banner and never touches Supabase or real user records.
+- **Direct Admin Login**: Set `ADMIN_BOOTSTRAP_PASSCODE` in `server/.env`, restart the backend, open `/login`, switch to the **Admin Login** tab, and enter your passcode to open `/admin`.
