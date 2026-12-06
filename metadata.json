@@ -1,0 +1,6 @@
+{
+  "name": "AI Interview Tracker",
+  "description": "Full-stack AI-powered interview preparation platform with mock interviews, resume analysis, weakness detection, STAR coaching, study planner, job tracker, and performance analytics.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

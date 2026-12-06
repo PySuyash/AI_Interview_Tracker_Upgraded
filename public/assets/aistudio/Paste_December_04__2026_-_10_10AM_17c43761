@@ -1,0 +1,1175 @@
+# PROJECT: AI INTERVIEW TRACKER
+## Complete Full-Stack AI-Powered Interview Preparation Platform
+
+Act as a senior full-stack software engineer, AI application architect, database designer, and UI/UX designer.
+
+Build a complete, functional, responsive web application named **AI Interview Tracker**.
+
+This must be a working full-stack prototype, not just a static UI, landing page, or collection of disconnected components.
+
+The platform should help students, freshers, job seekers, and experienced professionals prepare for technical, HR, and behavioral interviews using AI-powered mock interviews, resume analysis, personalized feedback, skill tracking, and intelligent preparation recommendations.
+
+The application's central concept is:
+
+**Prepare → Practice → Evaluate → Identify Weaknesses → Improve → Track Progress → Become Interview-Ready.**
+
+---
+
+# 1. TECHNOLOGY STACK
+
+Use the following technology stack:
+
+### Frontend
+- React.js
+- Vite
+- JavaScript (JSX)
+- Tailwind CSS
+- React Router DOM
+- Context API or Zustand for global state management
+- Recharts for analytics and charts
+- Lucide React for icons
+- Axios or Fetch API for backend communication
+
+### Backend
+- Node.js
+- Express.js
+- REST API architecture
+- JWT verification using Supabase authentication tokens
+- Zod for request and AI response validation
+- Multer for file uploads
+
+### Database and backend services
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Supabase Storage
+- Row Level Security (RLS)
+
+### AI Integration
+- Google Gemini API
+- Use structured JSON outputs wherever possible.
+- Keep all AI API keys on the backend.
+- Create separate AI services for question generation, answer evaluation, resume analysis, weakness detection, and study plan generation.
+
+### Additional tools
+- PDF.js or an appropriate server-side PDF parsing library
+- Web Speech API for browser-based speech recognition where supported
+- SpeechSynthesis API for spoken interview questions
+- MediaRecorder API for optional audio recording
+- Vitest and React Testing Library
+- Postman-compatible REST endpoints
+
+Do not expose private API keys or Supabase service-role credentials in frontend code.
+
+---
+
+# 2. DESIGN AND USER EXPERIENCE
+
+Create a modern, premium-looking SaaS application.
+
+### Visual direction
+- Clean, professional, modern interface.
+- Primary color: Indigo / Deep Violet.
+- Secondary color: Blue.
+- Accent color: Emerald Green.
+- Neutral backgrounds with white or subtle off-white surfaces.
+- Dark sidebar with a light main workspace, or a consistent light-theme dashboard.
+- Subtle shadows, rounded cards, smooth transitions, and elegant hover states.
+- Clear typography and strong visual hierarchy.
+- Use Lucide icons.
+- Avoid excessive gradients, unnecessary animations, and overcrowded layouts.
+
+### Layout
+Create a responsive dashboard layout containing:
+
+1. Left sidebar navigation.
+2. Top navigation bar.
+3. Main content section.
+4. User profile dropdown.
+5. Notification area.
+6. Breadcrumb navigation where appropriate.
+
+The sidebar should support collapse/expand behavior.
+
+### Responsive design
+The application must work on:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+On smaller screens, use a responsive navigation drawer instead of keeping the desktop sidebar visible.
+
+### User experience
+- Add loading skeletons.
+- Add empty states.
+- Add success and error notifications.
+- Add confirmation dialogs for destructive actions.
+- Add proper form validation.
+- Add accessible labels and keyboard navigation.
+- Use consistent reusable UI components.
+
+Do not use placeholder buttons that do nothing.
+
+Every visible interactive element must have a working action or be clearly marked as unavailable.
+
+---
+
+# 3. LANDING PAGE
+
+Create a professional public landing page.
+
+### Hero section
+
+Heading:
+"Your Personal AI Interview Coach"
+
+Subheading:
+"Practice smarter, identify your weaknesses, and become interview-ready with personalized AI-powered preparation."
+
+Primary CTA:
+"Start Preparing"
+
+Secondary CTA:
+"Explore Features"
+
+### Landing page sections
+1. Hero section.
+2. How It Works.
+3. Platform Features.
+4. AI Mock Interview Preview.
+5. Skill Improvement Section.
+6. Resume-Based Preparation.
+7. Interview Readiness Section.
+8. Testimonials using clearly identified demo content.
+9. FAQ section.
+10. Footer.
+
+Include clear navigation:
+- Home
+- Features
+- How It Works
+- About
+- Login
+- Get Started
+
+Do not make unsupported claims about guaranteed placements or hiring success.
+
+---
+
+# 4. AUTHENTICATION AND USER MANAGEMENT
+
+Implement functional authentication through Supabase Auth.
+
+Features:
+- User registration.
+- Login.
+- Logout.
+- Email verification.
+- Forgot password.
+- Password reset.
+- Profile management.
+- Protected routes.
+- Persistent authentication sessions.
+
+User roles:
+- User
+- Admin
+
+Regular users should only access their own data.
+
+Admin functionality:
+- View platform statistics.
+- Manage users.
+- Manage question bank.
+- View system-level interview statistics.
+- Manage question categories and topics.
+
+Use secure authorization checks on the backend and database. Do not rely on frontend role checks alone.
+
+Create a profile onboarding flow after registration.
+
+Ask for:
+- Full name.
+- Education.
+- Experience level.
+- Target job role.
+- Technical skills.
+- Preferred interview language.
+- Daily preparation time.
+
+Allow users to edit these details later.
+
+---
+
+# 5. USER DASHBOARD
+
+Create an interactive personalized dashboard.
+
+Display:
+
+### Summary cards
+- Total Mock Interviews.
+- Average Interview Score.
+- Current Preparation Streak.
+- Questions Practiced.
+- Overall Readiness Score.
+
+### Dashboard widgets
+1. Weekly preparation activity chart.
+2. Skill-wise performance chart.
+3. Recent interview history.
+4. Weakest skills.
+5. Strongest skills.
+6. Upcoming interviews.
+7. Daily interview challenge.
+8. AI-generated recommendations.
+9. Recent job applications.
+
+### Quick actions
+- Start Mock Interview.
+- Upload Resume.
+- Practice Technical Questions.
+- View Skill Analysis.
+- Create Study Plan.
+- Add Job Application.
+
+All dashboard statistics must come from actual database records or explicitly labeled demo data.
+
+Do not hardcode fake performance statistics as if they belong to a real user.
+
+---
+
+# 6. RESUME ANALYZER
+
+Build a functional resume analyzer.
+
+### Upload functionality
+- Accept PDF resumes.
+- Validate file size and file type.
+- Upload files to private Supabase Storage.
+- Extract PDF text on the backend.
+- Handle scanned PDFs gracefully with an appropriate OCR-unavailable message or optional OCR integration.
+- Save extracted text and analysis results.
+
+### AI analysis
+
+Use Gemini to identify:
+- Technical skills.
+- Programming languages.
+- Frameworks.
+- Education.
+- Projects.
+- Work experience.
+- Internship experience.
+- Certifications.
+- Strengths.
+- Missing or underrepresented skills.
+
+### Resume analysis report
+
+Display:
+- Resume overview.
+- Extracted skills.
+- Project analysis.
+- Strengths.
+- Improvement suggestions.
+- Recommended technical topics.
+- Suggested interview questions.
+
+### Resume-based interview generation
+
+Generate questions based on actual resume information.
+
+Example:
+
+If the resume mentions React.js, JavaScript, and Tailwind CSS, generate questions related to:
+- React Hooks.
+- Virtual DOM.
+- JavaScript closures.
+- Event handling.
+- Component architecture.
+- Real-world project implementation.
+
+Questions must be based on the extracted resume content and should not invent experience that the candidate did not mention.
+
+Allow users to delete uploaded resumes and associated analysis data.
+
+---
+
+# 7. AI MOCK INTERVIEW ENGINE
+
+This is the core feature of the platform.
+
+Build a complete interactive mock interview experience.
+
+### Interview configuration
+
+Allow the user to select:
+
+Job role:
+- Frontend Developer
+- Backend Developer
+- Full Stack Developer
+- Java Developer
+- Python Developer
+- Data Analyst
+- Software Engineer
+- Custom role
+
+Interview type:
+- Technical Interview
+- HR Interview
+- Behavioral Interview
+- Resume-Based Interview
+- Company-Specific Practice
+
+Difficulty:
+- Beginner
+- Intermediate
+- Advanced
+
+Question count:
+- 5
+- 10
+- 15
+- 20
+
+Answer mode:
+- Text
+- Voice, where supported
+
+Duration:
+- 15 minutes
+- 30 minutes
+- 45 minutes
+- 60 minutes
+
+### Interview interface
+
+Create a distraction-free interview interface containing:
+
+- Current question.
+- Question number.
+- Progress indicator.
+- Timer.
+- Answer input area.
+- Submit Answer button.
+- Skip Question button.
+- End Interview button.
+- Optional microphone control.
+
+Display only one question at a time.
+
+### AI interview workflow
+
+1. Read the user's selected configuration.
+2. Retrieve relevant resume information if selected.
+3. Retrieve previous weaknesses and interview history.
+4. Generate personalized questions through Gemini.
+5. Display the first question.
+6. Accept the user's answer.
+7. Evaluate the answer.
+8. Generate a follow-up question when appropriate.
+9. Continue until the question limit or time limit is reached.
+10. Generate a complete interview report.
+
+Prevent duplicate questions within the same interview.
+
+Maintain interview state so that refreshing the page does not silently destroy an in-progress interview.
+
+Provide clear handling for interrupted sessions.
+
+### AI-generated question structure
+
+Each question should contain:
+- Question text.
+- Topic.
+- Difficulty.
+- Question type.
+- Expected answer points.
+- Optional hints.
+
+---
+
+# 8. AI ANSWER EVALUATION ENGINE
+
+Create a dedicated answer evaluation service.
+
+Evaluate each answer using these criteria:
+
+| Evaluation criterion | Weight |
+|---|---:|
+| Technical accuracy | 35% |
+| Conceptual understanding | 25% |
+| Relevance | 20% |
+| Clarity and structure | 20% |
+
+Generate:
+- Total score.
+- Individual criterion scores.
+- What the candidate did well.
+- What was missing.
+- Incorrect concepts.
+- Suggested improvements.
+- Improved sample answer.
+- Follow-up question.
+
+Use a consistent evaluation rubric.
+
+The AI must not give high scores to answers simply because they are lengthy.
+
+It should evaluate whether the answer is factually correct and relevant.
+
+For coding questions, support expected-output checks or test cases where appropriate rather than relying entirely on subjective AI evaluation.
+
+### Learning mode and mock interview mode
+
+Provide two modes:
+
+Learning Mode:
+- Immediate feedback after each answer.
+- Hints and explanations.
+- Suggested improvements.
+
+Mock Interview Mode:
+- No detailed feedback until the interview ends.
+- More realistic question progression.
+- Final consolidated evaluation report.
+
+---
+
+# 9. AI WEAKNESS DETECTION ENGINE
+
+Create an intelligent skill improvement system.
+
+This feature should analyze the candidate's historical interview results.
+
+Requirements:
+- Save topic-wise scores.
+- Detect frequently incorrect concepts.
+- Identify recurring mistakes.
+- Compare previous and current scores.
+- Track improvement over multiple attempts.
+- Recommend targeted revision exercises.
+- Identify neglected topics.
+
+Example:
+
+JavaScript Closures:
+Previous Score: 45
+Latest Score: 75
+Status: Improving.
+
+React Hooks:
+Previous Score: 60
+Latest Score: 40
+Status: Needs Attention.
+
+Use multiple attempts when possible rather than labeling a user weak based on one answer.
+
+Display the results through:
+- Skill cards.
+- Progress bars.
+- Trend charts.
+- Topic-wise analysis.
+- AI recommendations.
+
+---
+
+# 10. AI INTERVIEW MEMORY
+
+Create a persistent interview learning history.
+
+The system should remember:
+- Previously asked questions.
+- Candidate answers.
+- Previous evaluations.
+- Weak topics.
+- Incorrect concepts.
+- Improvement history.
+- Previously recommended exercises.
+
+During future interviews, use relevant historical information to personalize questions.
+
+Example:
+
+First Interview:
+Question: Explain closures in JavaScript.
+Feedback: The candidate did not explain lexical scope.
+
+Second Interview:
+Generate a different closure-related question to test conceptual understanding.
+
+Third Interview:
+Ask for a practical example of closures.
+
+Compare the scores across attempts.
+
+Use PostgreSQL to store structured history.
+
+Do not introduce unnecessary vector database infrastructure for the initial prototype.
+
+---
+
+# 11. STAR ANSWER BUILDER
+
+Create a separate behavioral interview preparation tool.
+
+Use the STAR framework:
+
+- S: Situation.
+- T: Task.
+- A: Action.
+- R: Result.
+
+Ask the candidate a behavioral interview question.
+
+Guide them through four separate input sections.
+
+Then ask Gemini to:
+- Evaluate completeness.
+- Identify missing details.
+- Improve answer structure.
+- Suggest a polished version using only the candidate's real experience.
+- Provide communication suggestions.
+
+Allow the candidate to save and revisit answers.
+
+---
+
+# 12. VOICE INTERVIEW SYSTEM
+
+Implement browser-based voice capabilities.
+
+Requirements:
+- Microphone permission handling.
+- Speech-to-text where supported.
+- Spoken interview questions using SpeechSynthesis.
+- Live transcript display.
+- Editable transcript before submission.
+- Optional audio recording through MediaRecorder.
+- Audio recording consent.
+- Clear microphone and recording indicators.
+
+Analyze:
+- Speaking speed where measurable.
+- Filler words.
+- Long pauses where measurable.
+- Answer duration.
+- Transcript clarity.
+- Relevance and answer structure.
+
+Do not claim to detect emotions, confidence, or body language reliably without appropriate data and validated models.
+
+Provide text-based interview functionality as a fallback whenever speech recognition is unavailable.
+
+---
+
+# 13. COMPANY-SPECIFIC PREPARATION
+
+Create a company preparation section.
+
+Allow users to select:
+- Google.
+- Microsoft.
+- Amazon.
+- TCS.
+- Infosys.
+- Wipro.
+- Accenture.
+- Custom company.
+
+Display:
+- Company profile.
+- Commonly reported interview topics.
+- Technical practice questions.
+- HR questions.
+- Behavioral questions.
+- Preparation roadmap.
+- Coding challenges.
+
+Do not present generated questions as guaranteed real company interview questions.
+
+Clearly distinguish verified user-contributed questions, sourced information, and AI-generated practice questions.
+
+---
+
+# 14. INTERVIEW READINESS SCORE
+
+Create a role-specific preparation score.
+
+Evaluate:
+
+- Technical skills.
+- Conceptual understanding.
+- Communication.
+- Problem-solving.
+- Resume-job alignment.
+- Mock interview consistency.
+
+Generate an overall score out of 100.
+
+Display:
+- Overall readiness score.
+- Category-wise scores.
+- Previous readiness score.
+- Improvement percentage.
+- Areas requiring attention.
+- Recommended next steps.
+
+Use a transparent and consistent scoring methodology.
+
+Call it a preparation or readiness indicator, not a prediction of hiring probability.
+
+---
+
+# 15. PERSONALIZED AI STUDY PLANNER
+
+Generate daily and weekly preparation plans.
+
+Inputs:
+- Target role.
+- Available daily study time.
+- Interview date if available.
+- Current skill levels.
+- Weak topics.
+- Previous interview results.
+
+Generate tasks such as:
+- Study React Hooks.
+- Practice JavaScript closures.
+- Solve coding questions.
+- Complete one HR mock interview.
+- Revise previous mistakes.
+
+Each task should include:
+- Title.
+- Description.
+- Topic.
+- Estimated duration.
+- Scheduled date.
+- Completion status.
+
+Allow users to:
+- Mark tasks complete.
+- Edit tasks.
+- Delete tasks.
+- Regenerate plans.
+- Track weekly completion.
+
+---
+
+# 16. JOB APPLICATION TRACKER
+
+Build a dedicated application management section.
+
+Users should be able to add, edit, view and delete job applications.
+
+Application fields:
+- Company name.
+- Job role.
+- Job description.
+- Job application link.
+- Applied date.
+- Interview date.
+- Application status.
+- Recruiter notes.
+- Follow-up date.
+
+Statuses:
+- Wishlist.
+- Applied.
+- Assessment.
+- Interview.
+- Selected.
+- Rejected.
+
+Provide:
+- Kanban board.
+- List view.
+- Search and filtering.
+- Application statistics.
+- Upcoming interview reminders.
+- Interview history by company.
+
+---
+
+# 17. DAILY INTERVIEW CHALLENGE
+
+Create a gamified daily practice section.
+
+Each day provide:
+- One technical question.
+- One coding challenge.
+- One HR question.
+- One aptitude question.
+
+Features:
+- Daily streak.
+- Points.
+- Badges.
+- Challenge completion.
+- Weekly progress.
+- Optional leaderboard.
+
+Prevent multiple completions of the same daily challenge from incorrectly increasing the user's streak.
+
+---
+
+# 18. POST-INTERVIEW REFLECTION
+
+Create a feature for recording actual interview experiences.
+
+Users can record:
+- Company name.
+- Interview date.
+- Interview round.
+- Questions asked.
+- Questions they could not answer.
+- Topics they struggled with.
+- Personal experience.
+- Interview outcome.
+
+Use Gemini to generate:
+- A summary of the interview.
+- Weakness analysis.
+- Recommended revision topics.
+- A preparation plan for the next round.
+
+Keep this information private to the user unless they explicitly choose to share it.
+
+---
+
+# 19. ANALYTICS AND PERFORMANCE REPORTS
+
+Create an analytics dashboard containing:
+
+- Total interviews.
+- Average scores.
+- Score progression.
+- Questions practiced.
+- Topic-wise performance.
+- Weekly and monthly activity.
+- Strongest topics.
+- Weakest topics.
+- Readiness history.
+- Study plan completion rate.
+
+Use Recharts for:
+- Line charts.
+- Bar charts.
+- Radar charts where suitable.
+- Activity charts.
+
+Create a downloadable PDF interview performance report.
+
+The PDF should include:
+- Interview details.
+- Overall score.
+- Evaluation breakdown.
+- Strengths.
+- Weaknesses.
+- Recommended improvements.
+- Question-wise feedback.
+
+---
+
+# 20. DATABASE DESIGN
+
+Use PostgreSQL through Supabase.
+
+Create proper SQL migrations with foreign keys, constraints, indexes, timestamps, and RLS policies.
+
+Recommended tables:
+
+1. profiles
+2. resumes
+3. resume_analyses
+4. interviews
+5. interview_questions
+6. interview_evaluations
+7. skill_progress
+8. study_plans
+9. study_tasks
+10. job_applications
+11. interview_rounds
+12. question_bank
+13. bookmarked_questions
+14. daily_challenges
+15. user_streaks
+16. post_interview_reflections
+17. notifications
+
+Use UUID primary keys.
+
+Use JSONB for structured AI feedback and flexible analysis results where appropriate.
+
+Use auth.users as the authentication identity source and reference its ID from profiles.
+
+Ensure:
+- Users can only access their own private records.
+- Admin permissions are validated securely.
+- Foreign keys maintain referential integrity.
+- Database indexes support common queries.
+- Deleting a user or related record follows a clearly defined data-retention policy.
+
+Generate complete SQL migration files and setup instructions.
+
+---
+
+# 21. BACKEND API STRUCTURE
+
+Create organized Express routes and controllers.
+
+Authentication:
+- GET /api/auth/me
+
+Resumes:
+- POST /api/resumes/upload
+- GET /api/resumes
+- GET /api/resumes/:id
+- POST /api/resumes/:id/analyze
+- DELETE /api/resumes/:id
+
+Interviews:
+- POST /api/interviews
+- GET /api/interviews
+- GET /api/interviews/:id
+- POST /api/interviews/:id/next-question
+- POST /api/interviews/:id/answer
+- POST /api/interviews/:id/complete
+- GET /api/interviews/:id/report
+
+AI:
+- POST /api/ai/generate-questions
+- POST /api/ai/evaluate-answer
+- POST /api/ai/follow-up
+- POST /api/ai/study-plan
+- POST /api/ai/analyze-weakness
+
+Analytics:
+- GET /api/analytics/dashboard
+- GET /api/analytics/performance
+- GET /api/analytics/skills
+- GET /api/analytics/readiness
+
+Applications:
+- POST /api/applications
+- GET /api/applications
+- PUT /api/applications/:id
+- DELETE /api/applications/:id
+
+Study plans:
+- POST /api/study-plans
+- GET /api/study-plans
+- PUT /api/study-tasks/:id
+- DELETE /api/study-tasks/:id
+
+Implement:
+- Authentication middleware.
+- Role authorization middleware.
+- Request validation.
+- Centralized error handling.
+- Rate limiting.
+- Secure file uploads.
+- Consistent API response structures.
+
+Do not trust user IDs supplied by the frontend. Derive the authenticated user identity from the verified Supabase token.
+
+---
+
+# 22. AI SERVICE ARCHITECTURE
+
+Create separate reusable AI service modules:
+
+- resumeAnalyzer.js
+- questionGenerator.js
+- answerEvaluator.js
+- followUpGenerator.js
+- weaknessDetector.js
+- studyPlanGenerator.js
+- starAnswerCoach.js
+- readinessCalculator.js
+
+Each service must have:
+- Clear input validation.
+- Dedicated prompts.
+- Structured response schemas.
+- Error handling.
+- Appropriate timeout handling.
+- Token usage considerations.
+
+Use Gemini's structured output capabilities where supported.
+
+Validate all generated content before storing it.
+
+Implement sensible request limits to prevent excessive AI API usage.
+
+If the Gemini API is unavailable:
+- Show a useful error.
+- Preserve the user's submitted answer.
+- Allow retrying.
+- Never silently discard interview progress.
+
+---
+
+# 23. DEMO MODE AND FALLBACK SYSTEM
+
+The prototype must remain testable even when the developer has not configured API credentials.
+
+Implement two modes:
+
+1. Live Mode: Uses real Supabase and Gemini integrations.
+2. Demo Mode: Uses clearly labeled mock data and deterministic sample evaluation logic.
+
+Demo Mode must demonstrate:
+- Dashboard.
+- Resume analysis example.
+- Mock interview.
+- Answer evaluation.
+- Performance report.
+- Skill tracking.
+- Study planner.
+- Job application tracker.
+
+Do not present mock AI feedback as real Gemini-generated feedback.
+
+Do not create a fake authentication system that appears secure. Clearly label demo access and keep it separate from real user authentication.
+
+The application should provide an easy way to switch between demo and live configurations.
+
+---
+
+# 24. SECURITY REQUIREMENTS
+
+Implement:
+
+- Secure environment variables.
+- HTTPS-ready deployment.
+- Supabase RLS.
+- Authentication verification.
+- Authorization checks.
+- Input sanitization and validation.
+- File type and size validation.
+- Private resume storage.
+- Rate limiting.
+- CORS configuration.
+- Safe error messages.
+- No sensitive information in logs.
+- Explicit consent for audio recording.
+- User data deletion functionality.
+
+Never expose:
+- Gemini API key.
+- Supabase service-role key.
+- Database credentials.
+- Private tokens.
+
+---
+
+# 25. PROJECT FOLDER STRUCTURE
+
+Use this structure:
+
+ai-interview-tracker/
+|
+|-- client/
+|   |-- public/
+|   |-- src/
+|       |-- assets/
+|       |-- components/
+|       |   |-- common/
+|       |   |-- layout/
+|       |   |-- ui/
+|       |   |-- charts/
+|       |
+|       |-- pages/
+|       |   |-- Landing/
+|       |   |-- Auth/
+|       |   |-- Dashboard/
+|       |   |-- Resume/
+|       |   |-- Interview/
+|       |   |-- AICoach/
+|       |   |-- Analytics/
+|       |   |-- JobTracker/
+|       |   |-- StudyPlanner/
+|       |   |-- Settings/
+|       |
+|       |-- features/
+|       |-- context/
+|       |-- hooks/
+|       |-- routes/
+|       |-- services/
+|       |-- utils/
+|       |-- App.jsx
+|       |-- main.jsx
+|
+|-- server/
+|   |-- config/
+|   |-- controllers/
+|   |-- middleware/
+|   |-- routes/
+|   |-- services/
+|   |   |-- gemini/
+|   |   |-- resume/
+|   |   |-- interview/
+|   |   |-- analytics/
+|   |-- validators/
+|   |-- utils/
+|   |-- server.js
+|
+|-- database/
+|   |-- migrations/
+|   |-- seed/
+|
+|-- .gitignore
+|-- README.md
+
+You may refine this structure if necessary, but maintain separation between frontend, backend, database, and AI services.
+
+---
+
+# 26. TESTING AND QUALITY ASSURANCE
+
+Test the complete application.
+
+Frontend:
+- Authentication forms.
+- Protected routes.
+- Dashboard components.
+- Interview interface.
+- Form validation.
+- Responsive layout.
+
+Backend:
+- Authentication verification.
+- API validation.
+- AI service errors.
+- Resume uploads.
+- Database operations.
+- Authorization checks.
+
+Integration:
+- Registration and login.
+- Resume upload and analysis.
+- Interview creation.
+- Answer submission.
+- AI evaluation.
+- Interview report generation.
+- Skill progress updates.
+- Study plan creation.
+- Job application management.
+
+Add tests using Vitest, React Testing Library, and Supertest.
+
+Verify that users cannot access other users' private information.
+
+---
+
+# 27. README AND DOCUMENTATION
+
+Generate a detailed README.md containing:
+
+1. Project overview.
+2. Key features.
+3. Technology stack.
+4. Architecture overview.
+5. Folder structure.
+6. Prerequisites.
+7. Installation instructions.
+8. Frontend setup.
+9. Backend setup.
+10. Supabase setup.
+11. SQL migration instructions.
+12. Gemini API configuration.
+13. Environment variable examples.
+14. Running the application.
+15. Demo Mode instructions.
+16. Testing instructions.
+17. Deployment instructions.
+18. Known limitations.
+
+Create separate .env.example files for frontend and backend.
+
+Never include real secrets in documentation.
+
+---
+
+# 28. DEVELOPMENT EXECUTION INSTRUCTIONS
+
+Follow these instructions strictly:
+
+1. First, design the complete application architecture.
+2. Create the project folder structure.
+3. Set up frontend and backend dependencies.
+4. Build the reusable UI component system.
+5. Implement authentication.
+6. Implement the database schema and migrations.
+7. Develop the resume analyzer.
+8. Develop the mock interview engine.
+9. Integrate Gemini AI.
+10. Implement evaluation and weakness detection.
+11. Develop the study planner and job tracker.
+12. Implement analytics.
+13. Add voice functionality.
+14. Add admin functionality.
+15. Implement testing and security checks.
+16. Write complete documentation.
+
+IMPORTANT DEVELOPMENT RULES:
+
+- Do not generate only a landing page.
+- Do not create a static dashboard that uses hardcoded values everywhere.
+- Do not leave buttons non-functional.
+- Do not use pseudocode in place of actual implementation.
+- Do not omit backend logic.
+- Do not skip database migrations.
+- Do not expose API keys.
+- Do not claim an API integration works without implementing it.
+- Do not use mock data in Live Mode.
+- Do not silently ignore errors.
+- Use reusable components and clean code.
+- Ensure the application can be installed and executed locally.
+
+If the entire application is too large to generate in one response, implement it in clearly defined phases.
+
+At the end of each phase:
+- List all created files.
+- Provide installation or execution commands.
+- Explain environment configuration.
+- Explain completed functionality.
+- List any remaining tasks.
+- Verify that the existing code still runs before moving to the next phase.
+
+Never replace working code with incomplete placeholder code.
+
+---
+
+# 29. FINAL ACCEPTANCE CRITERIA
+
+The project will be considered a successful working prototype when:
+
+1. The landing page is fully responsive.
+2. Users can register and log in.
+3. Protected dashboard routes work.
+4. Users can upload PDF resumes.
+5. Resume text extraction works for supported PDFs.
+6. AI resume analysis works in Live Mode.
+7. Users can start and complete mock interviews.
+8. AI can generate relevant interview questions.
+9. Users can submit text answers.
+10. AI can evaluate answers and provide structured feedback.
+11. Interview history is stored in the database.
+12. Weakness detection uses historical performance.
+13. The AI study planner generates and stores tasks.
+14. The job application tracker supports CRUD operations.
+15. Analytics use actual stored user data.
+16. Demo Mode works without external API credentials.
+17. User data is protected by proper authorization and RLS.
+18. Errors and loading states are handled correctly.
+19. The complete application can run locally using documented commands.
+
+The final deliverable must be a complete, organized, maintainable, working full-stack prototype of AI Interview Tracker.
+
+**Build the application as a real product that a student or job seeker could use for their daily interview preparation, not merely as a college-project UI demonstration.**
